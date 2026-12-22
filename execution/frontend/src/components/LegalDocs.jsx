@@ -4,6 +4,7 @@
 
 import { useState } from "react";
 import { useTheme } from "../theme";
+import { Close } from "./Icons";
 
 const DOCS = {
   disclaimer: {
@@ -199,7 +200,7 @@ export default function LegalDocs({ initialDoc = "disclaimer", onClose }) {
   const S = {
     overlay: {
       position: "fixed", inset: 0, background: T.bg, zIndex: 100,
-      overflowY: "auto", fontFamily: "system-ui, -apple-system, sans-serif",
+      overflowY: "auto", fontFamily: "inherit",
     },
     header: {
       background: T.card, borderBottom: `1px solid ${T.headerBorder}`,
@@ -233,7 +234,7 @@ export default function LegalDocs({ initialDoc = "disclaimer", onClose }) {
             onClick={onClose}
             style={{ background: T.inputBg, border: "none", borderRadius: 10, width: 36, height: 36, color: T.textSec, cursor: "pointer", fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center" }}
           >
-            ✕
+            <Close />
           </button>
         </div>
       </div>

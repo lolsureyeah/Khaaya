@@ -7,7 +7,7 @@ import { db, auth } from "../firebase";
 import NINInfo from "./NINInfo";
 import MacroBar from "./MacroBar";
 import { useTheme } from "../theme";
-import { Pencil } from "./Icons";
+import { Pencil, ChevronLeft, ChevronRight, ChevronUp, ChevronDown, Trash } from "./Icons";
 import { apiUrl } from "../apiBase";
 import { fiberGoal } from "../utils/calculations";
 
@@ -247,7 +247,7 @@ export default function History({ user, goals, selectedDate, onSelectDate }) {
     return t;
   }, [dayMeals]);
 
-  const card  = { background: T.card, borderRadius: 20, boxShadow: T.cardShadow, padding: 20, marginBottom: 16 };
+  const card  = { background: T.card, borderRadius: 16, boxShadow: T.cardShadow, padding: 20, marginBottom: 16 };
   const labelS = { fontSize: 13, fontWeight: 600, letterSpacing: 0.5, color: T.textSec, display: "block", marginBottom: 12, textTransform: "uppercase" };
   const inputS = { width: "100%", background: T.inputBg, border: `1px solid ${T.border}`, borderRadius: 12, padding: "13px 16px", color: T.text, fontSize: 17, marginBottom: 12, boxSizing: "border-box", outline: "none" };
 
@@ -270,7 +270,7 @@ export default function History({ user, goals, selectedDate, onSelectDate }) {
           zIndex: 1000, padding: "0 20px",
         }} onClick={e => { if (e.target === e.currentTarget) setShowSaveModal(false); }}>
           <div style={{
-            background: T.card, borderRadius: 20, padding: 24,
+            background: T.card, borderRadius: 16, padding: 24,
             width: "100%", maxWidth: 420, boxShadow: "0 8px 40px rgba(0,0,0,0.3)",
           }}>
             <div style={{ fontSize: 18, fontWeight: 700, color: T.text, marginBottom: 16 }}>Save as Meal</div>
@@ -337,11 +337,11 @@ export default function History({ user, goals, selectedDate, onSelectDate }) {
         {calExpanded ? (
           <>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
-              <button onClick={prevMonth} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 20, color: T.accent, padding: "4px 8px" }}>‹</button>
+              <button onClick={prevMonth} style={{ background: "none", border: "none", cursor: "pointer", color: T.accent, padding: "4px 8px", display: "flex" }}><ChevronLeft /></button>
               <button onClick={() => setCalExpanded(false)} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 17, fontWeight: 700, color: T.text }}>
-                {MONTH_NAMES[viewMonth.month]} {viewMonth.year} ▴
+                {MONTH_NAMES[viewMonth.month]} {viewMonth.year}<ChevronUp width={14} height={14} style={{ marginLeft: 6, verticalAlign: "-2px" }} />
               </button>
-              <button onClick={nextMonth} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 20, color: T.accent, padding: "4px 8px" }}>›</button>
+              <button onClick={nextMonth} style={{ background: "none", border: "none", cursor: "pointer", color: T.accent, padding: "4px 8px", display: "flex" }}><ChevronRight /></button>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 2, marginBottom: 6 }}>
               {DAY_NAMES.map(d => (
@@ -375,7 +375,7 @@ export default function History({ user, goals, selectedDate, onSelectDate }) {
           <>
             <div onClick={() => setCalExpanded(true)} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12, cursor: "pointer" }}>
               <span style={{ fontSize: 15, fontWeight: 700, color: T.text }}>{MONTH_NAMES[viewMonth.month]} {viewMonth.year}</span>
-              <span style={{ fontSize: 12, color: T.accent }}>▾</span>
+              <span style={{ display: "flex", color: T.accent }}><ChevronDown width={14} height={14} /></span>
             </div>
             <div style={{ display: "flex", gap: 4, justifyContent: "space-between" }}>
               {stripDays.map(day => {
@@ -461,7 +461,7 @@ export default function History({ user, goals, selectedDate, onSelectDate }) {
                     }}
                       style={{ background: "none", border: "none", cursor: "pointer", color: T.textSec, display: "flex" }}><Pencil width={16} height={16} /></button>
                     <button onClick={() => handleDelete(entry)}
-                      style={{ background: "none", border: "none", cursor: "pointer", fontSize: 14 }}>🗑️</button>
+                      style={{ background: "none", border: "none", cursor: "pointer", color: T.textSec, display: "flex" }}><Trash width={16} height={16} /></button>
                   </>}
                 </div>
               </div>

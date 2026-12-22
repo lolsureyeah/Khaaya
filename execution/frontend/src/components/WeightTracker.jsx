@@ -5,7 +5,7 @@ import { useState, useEffect, useMemo } from "react";
 import { collection, addDoc, deleteDoc, doc, onSnapshot, orderBy, query, updateDoc } from "firebase/firestore";
 import { db } from "../firebase";
 import { useTheme } from "../theme";
-import { Trash } from "./Icons";
+import { Trash, ChevronLeft, ChevronRight, ChevronUp, ChevronDown } from "./Icons";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, ReferenceLine } from "recharts";
 
 const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -175,7 +175,7 @@ export default function WeightTracker({ user, stats }) {
 
   const card = {
     background: T.card,
-    borderRadius: 20,
+    borderRadius: 16,
     boxShadow: T.cardShadow,
     padding: 20,
     marginBottom: 16,
@@ -197,11 +197,11 @@ export default function WeightTracker({ user, stats }) {
         {calExpanded ? (
           <>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
-              <button onClick={prevMonth} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 20, color: T.accent, padding: "4px 8px" }}>‹</button>
+              <button onClick={prevMonth} style={{ background: "none", border: "none", cursor: "pointer", color: T.accent, padding: "4px 8px", display: "flex" }}><ChevronLeft /></button>
               <button onClick={() => setCalExpanded(false)} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 17, fontWeight: 700, color: T.text }}>
-                {MONTH_NAMES[viewMonth.month]} {viewMonth.year} ▴
+                {MONTH_NAMES[viewMonth.month]} {viewMonth.year}<ChevronUp width={14} height={14} style={{ marginLeft: 6, verticalAlign: "-2px" }} />
               </button>
-              <button onClick={nextMonth} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 20, color: T.accent, padding: "4px 8px" }}>›</button>
+              <button onClick={nextMonth} style={{ background: "none", border: "none", cursor: "pointer", color: T.accent, padding: "4px 8px", display: "flex" }}><ChevronRight /></button>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 2, marginBottom: 6 }}>
               {DAY_NAMES.map(d => (
@@ -235,7 +235,7 @@ export default function WeightTracker({ user, stats }) {
           <>
             <div onClick={() => setCalExpanded(true)} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12, cursor: "pointer" }}>
               <span style={{ fontSize: 15, fontWeight: 700, color: T.text }}>{MONTH_NAMES[viewMonth.month]} {viewMonth.year}</span>
-              <span style={{ fontSize: 12, color: T.accent }}>▾</span>
+              <span style={{ display: "flex", color: T.accent }}><ChevronDown width={14} height={14} /></span>
             </div>
             <div style={{ display: "flex", gap: 4, justifyContent: "space-between" }}>
               {stripDays.map(day => {

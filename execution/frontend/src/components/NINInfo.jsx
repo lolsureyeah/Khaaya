@@ -9,7 +9,7 @@ export default function NINInfo({ onClose }) {
 
   const cardS = {
     background: T.card,
-    borderRadius: 20,
+    borderRadius: 16,
     boxShadow: T.cardShadow,
     padding: 20,
     marginBottom: 16,

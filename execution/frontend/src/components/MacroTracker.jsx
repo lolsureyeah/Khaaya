@@ -212,7 +212,7 @@ useEffect(() => {
   const inputS = { width: "100%", background: T.inputBg, border: `1px solid ${T.border}`, borderRadius: 12, padding: "13px 16px", color: T.text, fontSize: 17, marginBottom: 12, boxSizing: "border-box", outline: "none" };
 
   return (
-    <div style={{ paddingBottom: 80, fontFamily: "system-ui, -apple-system, sans-serif" }}>
+    <div style={{ paddingBottom: 80, fontFamily: "inherit" }}>
       {showNINInfo && <NINInfo onClose={() => setShowNINInfo(false)} />}
       {showEdu && (
         <MicroEducation

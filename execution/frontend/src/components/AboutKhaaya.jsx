@@ -3,6 +3,7 @@
 // Explains what Khaaya is, its data source, and key differentiators.
 
 import { useTheme } from "../theme";
+import { Close } from "./Icons";
 
 export default function AboutKhaaya({ onClose }) {
   const { T } = useTheme();
@@ -43,7 +44,7 @@ export default function AboutKhaaya({ onClose }) {
   const S = {
     overlay: {
       position: "fixed", inset: 0, background: T.bg, zIndex: 100,
-      overflowY: "auto", fontFamily: "system-ui, -apple-system, sans-serif",
+      overflowY: "auto", fontFamily: "inherit",
     },
     header: {
       background: T.card, borderBottom: `1px solid ${T.headerBorder}`,
@@ -59,7 +60,7 @@ export default function AboutKhaaya({ onClose }) {
       textTransform: "uppercase", marginBottom: 12, paddingLeft: 4,
     },
     card: {
-      background: T.card, borderRadius: 20, overflow: "hidden",
+      background: T.card, borderRadius: 16, overflow: "hidden",
       boxShadow: T.cardShadow || "0 2px 12px rgba(0,0,0,0.06)",
       marginBottom: 36,
     },
@@ -86,7 +87,7 @@ export default function AboutKhaaya({ onClose }) {
               fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center",
             }}
           >
-            ✕
+            <Close />
           </button>
         </div>
       </div>
@@ -94,18 +95,10 @@ export default function AboutKhaaya({ onClose }) {
       <div style={S.body}>
         {/* Hero */}
         <div style={{
-          background: T.card, borderRadius: 22, padding: "36px 24px",
+          background: T.card, borderRadius: 16, padding: "36px 24px",
           textAlign: "center", marginBottom: 40,
           boxShadow: T.cardShadow || "0 2px 16px rgba(0,0,0,0.07)",
         }}>
-          <div style={{
-            width: 72, height: 72, borderRadius: 20,
-            background: "linear-gradient(135deg, rgba(0,122,255,0.12), rgba(52,199,89,0.12))",
-            display: "flex", alignItems: "center", justifyContent: "center",
-            fontSize: 36, margin: "0 auto 20px",
-          }}>
-            🥗
-          </div>
           <div style={{ fontSize: 26, fontWeight: 800, color: T.text, letterSpacing: -0.5, marginBottom: 10 }}>
             Khaaya
           </div>

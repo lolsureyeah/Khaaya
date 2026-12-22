@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import { useTheme } from "../theme";
+import { Close, ChevronRight } from "./Icons";
 
 export default function Settings({
   user,
@@ -25,7 +26,7 @@ export default function Settings({
   const S = {
     overlay: {
       position: "fixed", inset: 0, background: T.bg, zIndex: 100,
-      overflowY: "auto", fontFamily: "system-ui, -apple-system, sans-serif",
+      overflowY: "auto", fontFamily: "inherit",
     },
     header: {
       background: T.card, borderBottom: `1px solid ${T.headerBorder}`,
@@ -91,7 +92,7 @@ export default function Settings({
             onClick={onClose}
             style={{ background: T.inputBg, border: "none", borderRadius: 10, width: 36, height: 36, color: T.textSec, cursor: "pointer", fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center" }}
           >
-            ✕
+            <Close />
           </button>
         </div>
       </div>
@@ -133,7 +134,7 @@ export default function Settings({
                     style={{ flex: 1, background: T.inputBg, border: `1px solid ${T.accent}`, borderRadius: 10, padding: "8px 12px", color: T.text, fontSize: 15, outline: "none", minWidth: 0 }}
                   />
                   <button onClick={() => { onUpdateName(nameVal); setEditingName(false); }} style={{ background: T.accent, border: "none", borderRadius: 8, padding: "8px 12px", color: "#fff", fontWeight: 600, fontSize: 13, cursor: "pointer", whiteSpace: "nowrap" }}>Save</button>
-                  <button onClick={() => { setNameVal(stats?.name || ""); setEditingName(false); }} style={{ background: T.inputBg, border: "none", borderRadius: 8, padding: "8px 12px", color: T.textSec, fontWeight: 600, fontSize: 13, cursor: "pointer" }}>✕</button>
+                  <button onClick={() => { setNameVal(stats?.name || ""); setEditingName(false); }} style={{ background: T.inputBg, border: "none", borderRadius: 8, padding: "8px 12px", color: T.textSec, fontWeight: 600, fontSize: 13, cursor: "pointer", display: "flex" }}><Close width={16} height={16} /></button>
                 </div>
               ) : (
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -177,7 +178,7 @@ export default function Settings({
           <div style={S.sectionLabel}>Legal</div>
           <button style={{ ...S.rowFirst, width: "100%", background: "none", border: "none", cursor: "pointer", textAlign: "left" }} onClick={onOpenLegal}>
             <span style={S.rowLabel}>Terms, Privacy & AI Disclaimer</span>
-            <span style={S.rowValue}>›</span>
+            <span style={{ ...S.rowValue, display: "flex" }}><ChevronRight width={16} height={16} /></span>
           </button>
         </div>
 

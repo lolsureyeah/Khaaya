@@ -109,11 +109,11 @@ export default function OnboardingWizard({ onComplete }) {
       display: "flex", flexDirection: "column",
       alignItems: "center", justifyContent: "center",
       padding: 16,
-      fontFamily: "system-ui, -apple-system, sans-serif",
+      fontFamily: "inherit",
     },
     card: {
       width: "100%", maxWidth: 440,
-      background: T.card, borderRadius: 24,
+      background: T.card, borderRadius: 16,
       padding: "32px 28px", boxShadow: T.cardShadow,
       overflowY: "auto", maxHeight: "calc(100dvh - 32px)",
     },
@@ -180,13 +180,6 @@ export default function OnboardingWizard({ onComplete }) {
       <div style={S.card}>
         <ProgressBar />
         <div style={{ textAlign: "center" }}>
-          <div style={{ fontSize: 56, marginBottom: 20, lineHeight: 1 }}>👋</div>
-          <div style={{
-            fontSize: 11, fontWeight: 700, letterSpacing: 2,
-            color: T.accent, marginBottom: 10, textTransform: "uppercase",
-          }}>
-            Khaaya
-          </div>
           <h1 style={{
             margin: 0, fontSize: 30, fontWeight: 800,
             color: T.text, letterSpacing: -0.5, lineHeight: 1.2,

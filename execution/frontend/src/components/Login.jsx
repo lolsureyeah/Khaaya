@@ -5,6 +5,7 @@ import { useState } from "react";
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword, signInWithPopup, signInAnonymously } from "firebase/auth";
 import { auth, googleProvider } from "../firebase";
 import { useTheme } from "../theme";
+import { Sun, Moon } from "./Icons";
 import LegalDocs from "./LegalDocs";
 
 export default function Login() {
@@ -64,26 +65,23 @@ export default function Login() {
       <button onClick={toggle} style={{
         position: "fixed", top: 16, right: 16,
         background: T.inputBg, border: "none", borderRadius: 10,
-        padding: "8px 12px", fontSize: 16, cursor: "pointer",
+        padding: "8px 12px", color: T.text, display: "flex", cursor: "pointer",
       }}>
-        {isDark ? "☀️" : "🌙"}
+        {isDark ? <Sun /> : <Moon />}
       </button>
 
       <div style={{
         width: "100%",
         maxWidth: 400,
         background: T.card,
-        borderRadius: 24,
+        borderRadius: 16,
         padding: "36px 28px",
         boxShadow: T.cardShadow,
       }}>
         {/* Title */}
         <div style={{ textAlign: "center", marginBottom: 28 }}>
-          <div style={{ fontSize: 13, fontWeight: 600, letterSpacing: 3, color: T.accent, marginBottom: 8 }}>
-            KHAAYA
-          </div>
           <h1 style={{ margin: 0, fontSize: 28, fontWeight: 800, color: T.text, letterSpacing: -0.5 }}>
-            {isSignUp ? "Create Account" : "Welcome Back"}
+            {isSignUp ? "Create your Khaaya account" : "Sign in to Khaaya"}
           </h1>
         </div>
 

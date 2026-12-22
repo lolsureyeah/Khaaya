@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { collection, addDoc, deleteDoc, doc, getDocs, onSnapshot, orderBy, query, updateDoc, where } from "firebase/firestore";
 import { db, auth } from "../firebase";
 import { useTheme } from "../theme";
-import { Pencil } from "./Icons";
+import { Pencil, Check, Trash } from "./Icons";
 import { apiUrl } from "../apiBase";
 
 const DEFAULT_MEALS = ["Breakfast", "Lunch", "Dinner", "Snacks"];
@@ -361,7 +361,7 @@ export default function SavedMeals({ user, todayLabels = [], selectedDate }) {
     }
   };
 
-  const card   = { background: T.card, borderRadius: 20, boxShadow: T.cardShadow, padding: 20, marginBottom: 16 };
+  const card   = { background: T.card, borderRadius: 16, boxShadow: T.cardShadow, padding: 20, marginBottom: 16 };
   const labelS = { fontSize: 13, fontWeight: 600, letterSpacing: 0.5, color: T.textSec, display: "block", marginBottom: 16, textTransform: "uppercase" };
   const inputS = { background: T.inputBg, border: `1px solid ${T.border}`, borderRadius: 10, padding: "10px 14px", color: T.text, fontSize: 15, outline: "none", boxSizing: "border-box" };
 
@@ -538,7 +538,7 @@ export default function SavedMeals({ user, todayLabels = [], selectedDate }) {
                         background: picked ? T.accent : "transparent",
                         color: "#fff", fontSize: 12, fontWeight: 700,
                         display: "flex", alignItems: "center", justifyContent: "center",
-                      }}>{picked ? "✓" : ""}</span>
+                      }}>{picked ? <Check width={12} height={12} strokeWidth={2.6} /> : null}</span>
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ fontWeight: 600, fontSize: 14, color: T.text, marginBottom: 2 }}>
                           {meal.label}
@@ -606,7 +606,7 @@ export default function SavedMeals({ user, todayLabels = [], selectedDate }) {
                 <button onClick={() => openEdit(meal)}
                   style={{ background: "none", border: "none", cursor: "pointer", fontSize: 14, color: T.textSec, padding: "2px 4px", display: "flex" }}><Pencil width={16} height={16} /></button>
                 <button onClick={() => handleDelete(meal)} disabled={!!deleting}
-                  style={{ background: "none", border: "none", cursor: "pointer", fontSize: 14, color: T.textSec, padding: "2px 4px" }}>🗑️</button>
+                  style={{ background: "none", border: "none", cursor: "pointer", color: T.textSec, padding: "2px 4px", display: "flex" }}><Trash width={16} height={16} /></button>
                 <button onClick={() => openLogPrompt(meal)}
                   style={{
                     background: T.accent, color: "#fff", border: "none",

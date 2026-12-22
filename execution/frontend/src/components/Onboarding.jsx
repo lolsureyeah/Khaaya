@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { calcGoals } from "../utils/calculations";
 import { useTheme } from "../theme";
+import { Close } from "./Icons";
 
 const MACRO_FIELDS  = ["customProtein", "customCarbs", "customFat"];
 const MACRO_MULT    = { customProtein: 4, customCarbs: 4, customFat: 9 };
@@ -114,8 +115,8 @@ export default function Onboarding({ initialStats, onComplete, onCancel }) {
     : null;
 
   const S = {
-    page:  { minHeight: "100vh", background: T.bg, color: T.text, display: "flex", alignItems: "center", justifyContent: "center", padding: 16, fontFamily: "system-ui, -apple-system, sans-serif" },
-    card:  { width: "100%", maxWidth: 440, background: T.card, borderRadius: 24, padding: "32px 28px", boxShadow: T.cardShadow },
+    page:  { minHeight: "100vh", background: T.bg, color: T.text, display: "flex", alignItems: "center", justifyContent: "center", padding: 16, fontFamily: "inherit" },
+    card:  { width: "100%", maxWidth: 440, background: T.card, borderRadius: 16, padding: "32px 28px", boxShadow: T.cardShadow },
     label: { display: "block", fontSize: 13, fontWeight: 600, color: T.textSec, marginBottom: 6, letterSpacing: 0.5, textTransform: "uppercase" },
     input: { width: "100%", background: T.inputBg, border: `1px solid ${T.border}`, borderRadius: 12, padding: "13px 16px", color: T.text, fontSize: 17, marginBottom: 16, boxSizing: "border-box", outline: "none" },
     hint:  { fontSize: 12, color: T.textSec, marginTop: -12, marginBottom: 16, lineHeight: 1.6 },
@@ -140,10 +141,9 @@ export default function Onboarding({ initialStats, onComplete, onCancel }) {
     <div style={S.page}>
       <div style={S.card}>
         <div style={{ marginBottom: 28 }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
-            <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: 2, color: T.accent, marginBottom: 8, textTransform: "uppercase" }}>Khaaya</div>
+          <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "flex-start" }}>
             {onCancel && (
-              <button onClick={onCancel} style={{ background: T.inputBg, border: "none", borderRadius: 10, width: 36, height: 36, color: T.textSec, cursor: "pointer", fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>✕</button>
+              <button onClick={onCancel} style={{ background: T.inputBg, border: "none", borderRadius: 10, width: 36, height: 36, color: T.textSec, cursor: "pointer", fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><Close /></button>
             )}
           </div>
           <h1 style={{ margin: 0, fontSize: 28, fontWeight: 800, color: T.text, letterSpacing: -0.5 }}>{initialStats ? "Your Stats" : "Get Started"}</h1>

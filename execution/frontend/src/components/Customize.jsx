@@ -81,7 +81,7 @@ export default function Customize({ stats, initialAppearance, onComplete }) {
       <div style={{ maxWidth: 480, margin: "0 auto", padding: "16px" }}>
         {/* Live preview */}
         <div style={{
-          background: T.card, borderRadius: 20, boxShadow: T.cardShadow,
+          background: T.card, borderRadius: 16, boxShadow: T.cardShadow,
           padding: "16px 20px", marginBottom: 16,
         }}>
           <div style={{ fontWeight: 700, fontSize: 17, color: T.text, marginBottom: 6 }}>{stats?.name || "Your Profile"}</div>
@@ -93,7 +93,7 @@ export default function Customize({ stats, initialAppearance, onComplete }) {
         </div>
 
         {/* Options */}
-        <div style={{ background: T.card, borderRadius: 20, boxShadow: T.cardShadow, padding: 24 }}>
+        <div style={{ background: T.card, borderRadius: 16, boxShadow: T.cardShadow, padding: 24 }}>
           <ColorDots label="SKIN TONE"  value={appearance.skinTone}   onChange={v => set("skinTone", v)}   options={SKIN_TONES}   T={T} />
           <ColorDots label="HAIR COLOR" value={appearance.hairColor}  onChange={v => set("hairColor", v)}  options={HAIR_COLORS}  T={T} />
           <Chips     label="HAIR STYLE" value={appearance.hairStyle}  onChange={v => set("hairStyle", v)}  options={HAIR_STYLES}  T={T} />

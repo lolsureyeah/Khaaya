@@ -1,7 +1,7 @@
 /* execution/frontend/src/styles.css */
-/* Apple iOS Health App Aesthetic — Light + Dark Mode */
+/* iOS Health layout conventions, own type and accent. Light + Dark Mode */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap');
 
 * {
   box-sizing: border-box;
@@ -14,18 +14,18 @@
   --card: #FFFFFF;
   --input-bg: #F2F2F7;
   --primary: #000000;
-  --accent: #007AFF;
+  --accent: #0B6E8A;
   --success: #34C759;
   --warning: #FF9500;
   --danger: #FF3B30;
   --text-primary: #000000;
-  --text-secondary: #8E8E93;
+  --text-secondary: #6C6C72;
   --divider: rgba(0, 0, 0, 0.08);
   --card-shadow: 0 4px 24px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.02);
-  --radius-card: 20px;
+  --radius-card: 16px;
   --radius-btn: 12px;
   --radius-input: 12px;
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+  --font: "Hanken Grotesk", system-ui, "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Gurmukhi", "Noto Sans Tamil", "Noto Sans Telugu", sans-serif;
 }
 
 [data-theme="dark"] {
@@ -33,7 +33,7 @@
   --card: #1C1C1E;
   --input-bg: #2C2C2E;
   --primary: #FFFFFF;
-  --accent: #0A84FF;
+  --accent: #4FB3D1;
   --text-primary: #FFFFFF;
   --text-secondary: #8E8E93;
   --divider: rgba(255, 255, 255, 0.08);
@@ -68,6 +68,9 @@ input:-webkit-autofill:focus {
   -webkit-text-fill-color: var(--text-primary) !important;
   caret-color: var(--text-primary);
 }
+
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
 
 button {
   font-family: var(--font);

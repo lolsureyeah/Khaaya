@@ -3,10 +3,11 @@
 
 import { useTheme } from "../theme";
 
-export default function MacroBar({ label, value, goal, color = "#007AFF" }) {
+export default function MacroBar({ label, value, goal, color }) {
   const { T } = useTheme();
   const pct = goal > 0 ? Math.min(100, (value / goal) * 100) : 0;
   const isOver = value > goal;
+  const fill = color || T.accent;
 
   return (
     <div style={{ marginBottom: 14 }}>
@@ -19,10 +20,10 @@ export default function MacroBar({ label, value, goal, color = "#007AFF" }) {
       <div style={{ background: T.inputBg, borderRadius: 6, height: 8, overflow: "hidden" }}>
         <div style={{
           width: `${pct}%`,
-          background: isOver ? "#FF3B30" : color,
+          background: isOver ? "#FF3B30" : fill,
           height: "100%",
           borderRadius: 6,
-          transition: "width 0.8s cubic-bezier(.34,1.56,.64,1)",
+          transition: "width 0.6s cubic-bezier(.16,1,.3,1)",
         }} />
       </div>
     </div>

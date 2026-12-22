@@ -12,6 +12,7 @@ import {
 } from "firebase/auth";
 import { auth, googleProvider } from "../firebase";
 import { useTheme } from "../theme";
+import { Close } from "./Icons";
 
 export default function UpgradeAccount({ onClose, onUpgraded }) {
   const { T } = useTheme();
@@ -66,7 +67,7 @@ export default function UpgradeAccount({ onClose, onUpgraded }) {
   return (
     <div style={{
       position: "fixed", inset: 0, background: T.bg, zIndex: 200,
-      overflowY: "auto", fontFamily: "system-ui, -apple-system, sans-serif",
+      overflowY: "auto", fontFamily: "inherit",
       display: "flex", alignItems: "center", justifyContent: "center", padding: 16,
     }}>
       <button
@@ -78,14 +79,11 @@ export default function UpgradeAccount({ onClose, onUpgraded }) {
           display: "flex", alignItems: "center", justifyContent: "center",
         }}
       >
-        ✕
+        <Close />
       </button>
 
-      <div style={{ width: "100%", maxWidth: 400, background: T.card, borderRadius: 24, padding: "36px 28px", boxShadow: T.cardShadow }}>
+      <div style={{ width: "100%", maxWidth: 400, background: T.card, borderRadius: 16, padding: "36px 28px", boxShadow: T.cardShadow }}>
         <div style={{ textAlign: "center", marginBottom: 24 }}>
-          <div style={{ fontSize: 13, fontWeight: 600, letterSpacing: 3, color: T.accent, marginBottom: 8 }}>
-            SAVE YOUR PROGRESS
-          </div>
           <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800, color: T.text, letterSpacing: -0.5 }}>
             Create a real account
           </h1>
